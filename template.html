@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFEMA MADRID · Dashboard de eventos</title>
+<style>
+:root{
+  --bg:#070a18;
+  --glass:rgba(255,255,255,.08);
+  --glass-strong:rgba(255,255,255,.14);
+  --stroke:rgba(255,255,255,.18);
+  --stroke-hi:rgba(255,255,255,.45);
+  --text:#f3f5ff;
+  --muted:rgba(232,236,255,.68);
+  --c-pro:#5fb3ff;
+  --c-pub:#ff7aa8;
+  --c-mix:#b98bff;
+  --accent:#ff8a3d;
+  --radius:24px;
+  --blur:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"SF Pro Display",-apple-system,"Segoe UI",Inter,Roboto,system-ui,sans-serif;
+  background:var(--bg);color:var(--text);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- fondo líquido ---------- */
+.liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;filter:url(#goo) saturate(1.2)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;mix-blend-mode:screen;will-change:transform}
+.b1{width:46vw;height:46vw;left:-8vw;top:-10vw;background:radial-gradient(circle at 30% 30%,#ff8a3d,#ff3d7f 60%,transparent 70%);animation:float1 22s ease-in-out infinite}
+.b2{width:52vw;height:52vw;right:-14vw;top:8vh;background:radial-gradient(circle at 60% 40%,#3d7bff,#7a3dff 60%,transparent 70%);animation:float2 26s ease-in-out infinite}
+.b3{width:40vw;height:40vw;left:22vw;bottom:-18vw;background:radial-gradient(circle,#00d4c8,#1a6bff 60%,transparent 70%);animation:float3 30s ease-in-out infinite}
+.b4{width:28vw;height:28vw;right:18vw;bottom:4vh;background:radial-gradient(circle,#ffd23d,#ff7a3d 60%,transparent 70%);animation:float1 34s ease-in-out infinite reverse;opacity:.45}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(12vw,8vh) scale(1.15)}66%{transform:translate(-4vw,16vh) scale(.9)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16vw,14vh) scale(1.2)}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(14vw,-12vh) scale(1.1)}80%{transform:translate(-10vw,-4vh) scale(.95)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+/* ---------- vidrio líquido ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  backdrop-filter:blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(180%);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05);
+  isolation:isolate;
+}
+.glass::before{ /* reflejo especular */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 60% at 10% 0%,rgba(255,255,255,.28),transparent 45%),
+             radial-gradient(80% 50% at 100% 100%,rgba(255,255,255,.08),transparent 60%);
+}
+.glass.shine::after{ /* brillo que sigue al ratón */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 60%);
+}
+.glass.shine:hover::after{opacity:1}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1440px;margin:0 auto;padding:28px clamp(14px,3vw,40px) 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 26px;margin-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.logo-dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;
+  background:linear-gradient(135deg,#ff8a3d,#ff3d7f);box-shadow:0 6px 20px rgba(255,90,80,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.brand h1{font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:-.02em}
+.brand p{font-size:13px;color:var(--muted)}
+.meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.meta b{color:var(--text)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:22px}
+.kpi{padding:20px 22px;overflow:hidden}
+.kpi .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .val{font-size:clamp(28px,3vw,40px);font-weight:750;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .glow{position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;top:-40px;filter:blur(30px);opacity:.55;z-index:-1}
+
+.charts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:22px}
+@media (max-width:1100px){.charts{grid-template-columns:1fr 1fr}.charts .chart-month{grid-column:1/-1}}
+@media (max-width:680px){.charts{grid-template-columns:1fr}}
+.chart{padding:20px 22px}
+.chart h3{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.chart h3 small{font-weight:400;color:var(--muted);font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer;min-width:0}
+.bar .col{width:100%;max-width:34px;border-radius:10px 10px 6px 6px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.15));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px rgba(0,0,0,.25);
+  transition:height .8s cubic-bezier(.2,.9,.3,1.2),filter .2s;}
+.bar .col span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600}
+.bar .m{font-size:10px;color:var(--muted);white-space:nowrap}
+.bar:hover .col,.bar.sel .col{filter:brightness(1.3) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+.bar.sel .m{color:var(--text);font-weight:700}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut{width:140px;height:140px;flex:none}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:12px;min-width:0}
+.legend div{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 6px;border-radius:8px;transition:background .2s}
+.legend div:hover{background:rgba(255,255,255,.1)}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.legend b{margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px;margin-bottom:22px;position:sticky;top:12px;z-index:20}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;padding:0 16px;height:44px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--stroke)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:14px}
+.search input::placeholder{color:var(--muted)}
+.seg{display:flex;padding:4px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--stroke);position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:color .25s;white-space:nowrap}
+.seg button.on{color:#fff}
+.seg .pill{position:absolute;top:4px;bottom:4px;border-radius:10px;z-index:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.25);
+  transition:left .45s cubic-bezier(.3,1.4,.4,1),width .45s cubic-bezier(.3,1.4,.4,1)}
+select{appearance:none;height:44px;padding:0 36px 0 14px;border-radius:14px;border:1px solid var(--stroke);color:var(--text);font:inherit;font-size:13px;cursor:pointer;
+  background:rgba(0,0,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+select option{background:#1a1d33}
+.count{font-size:13px;color:var(--muted);padding:0 6px;white-space:nowrap}
+.count b{color:var(--text)}
+.btn{height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.08);color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn:active{transform:scale(.96)}
+
+/* ---------- tarjetas ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{padding:0;overflow:hidden;cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s,border-color .3s;
+  animation:rise .6s cubic-bezier(.2,.9,.3,1.1) both}
+.card:hover{transform:translateY(-6px) scale(1.015);border-color:var(--stroke-hi);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.card .media{height:150px;position:relative;margin:10px 10px 0;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.9)}
+.card .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .media img{transform:scale(1.06)}
+.card .media .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.95);
+  background:linear-gradient(135deg,var(--c1),var(--c2))}
+.code{position:absolute;top:10px;left:10px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;font-weight:700;letter-spacing:.06em;
+  padding:6px 10px;border-radius:10px;color:#fff;background:rgba(10,12,30,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
+.status{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);background:rgba(10,12,30,.45)}
+.status.live{background:rgba(30,200,120,.75);box-shadow:0 0 16px rgba(30,220,130,.7)}
+.status.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.card .body{padding:14px 18px 18px}
+.card h4{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin-bottom:4px}
+.card .ley{font-size:12.5px;color:var(--muted);line-height:1.4;min-height:35px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .date{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0 10px;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.tag.car{border-color:currentColor;background:color-mix(in srgb,currentColor 18%,transparent)}
+
+/* ---------- tabla ---------- */
+.table-wrap{overflow:auto;padding:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0}
+th:hover{color:var(--text)}
+th.sorted::after{content:" ↓"}th.sorted.asc::after{content:" ↑"}
+td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .2s}
+tbody tr:hover{background:rgba(255,255,255,.08)}
+td .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;letter-spacing:.05em;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.12)}
+td a{color:#9fd0ff;text-decoration:none}
+
+/* ---------- timeline ---------- */
+.timeline{padding:22px;overflow-x:auto}
+.tl-inner{position:relative;min-width:900px}
+.tl-axis{display:flex;border-bottom:1px solid var(--stroke);margin-left:220px;font-size:11px;color:var(--muted)}
+.tl-axis div{flex:1;padding:6px 4px;border-left:1px solid rgba(255,255,255,.08)}
+.tl-row{display:flex;align-items:center;height:30px;cursor:pointer}
+.tl-row:hover{background:rgba(255,255,255,.06)}
+.tl-name{width:220px;flex:none;font-size:12px;padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-name b{font-family:ui-monospace,Menlo,monospace;margin-right:6px;opacity:.8}
+.tl-track{position:relative;flex:1;height:100%}
+.tl-bar{position:absolute;top:7px;height:16px;border-radius:999px;min-width:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 10px rgba(0,0,0,.3)}
+.tl-today{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);z-index:2}
+
+.empty{padding:60px;text-align:center;color:var(--muted)}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(5,8,20,.45);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{width:min(720px,100%);max-height:90vh;overflow:auto;padding:0;transform:scale(.92) translateY(20px);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.overlay.open .modal{transform:none}
+.modal .hero{height:200px;margin:12px 12px 0;border-radius:18px;overflow:hidden;position:relative;background:#fff}
+.modal .hero img{width:100%;height:100%;object-fit:cover}
+.modal .hero .status{right:auto;left:90px}
+.modal .content{padding:22px 26px 26px}
+.modal h2{font-size:26px;letter-spacing:-.02em}
+.modal .ley{color:var(--muted);margin:6px 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.fact{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.fact .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fact .v{font-size:14px;margin-top:4px;line-height:1.4}
+.modal h5{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 8px}
+.hor{display:flex;flex-direction:column;gap:6px}
+.hor div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
+.close{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,12,30,.5);
+  color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);z-index:3}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;
+  background:linear-gradient(135deg,#ff8a3d,#ff3d7f);box-shadow:0 8px 24px rgba(255,80,90,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.json-btn{margin-left:10px}
+pre.raw{margin-top:14px;padding:14px;border-radius:12px;background:rgba(0,0,0,.35);font-size:11.5px;overflow:auto;max-height:240px;display:none;white-space:pre-wrap}
+pre.raw.show{display:block}
+footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+</svg>
+<div class="liquid-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain"></div>
+
+<div class="wrap">
+  <header class="top glass shine">
+    <div class="brand">
+      <div class="logo-dot">IF</div>
+      <div><h1>IFEMA MADRID · Eventos activos</h1><p>Códigos de certamen y edición con su ficha feria</p></div>
+    </div>
+    <div class="meta">Fuente: <b>ifema.es/calendario/todos</b> + <b>detalleEventoFF.json</b><br>Actualizado: <b id="extracted"></b> <span id="stale"></span></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="charts">
+    <div class="chart chart-month glass shine"><h3>Eventos por mes de inicio <small id="monthHint">clic en una barra para filtrar</small></h3><div class="bars" id="bars"></div></div>
+    <div class="chart glass shine"><h3>Carácter</h3><div class="donut-wrap"><svg class="donut" id="donutCar" viewBox="0 0 42 42"></svg><div class="legend" id="legCar"></div></div></div>
+    <div class="chart glass shine"><h3>Tipo de feria</h3><div class="donut-wrap"><svg class="donut" id="donutTipo" viewBox="0 0 42 42"></svg><div class="legend" id="legTipo"></div></div></div>
+  </section>
+
+  <section class="toolbar glass">
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nombre, código, pabellón…" autocomplete="off"></label>
+    <div class="seg" id="segCar"><span class="pill"></span>
+      <button data-v="" class="on">Todos</button><button data-v="Profesional">Profesional</button><button data-v="Público">Público</button><button data-v="Profesional y Público">Mixto</button>
+    </div>
+    <select id="fTipo"><option value="">Todos los tipos</option></select>
+    <select id="fCat"><option value="">Todas las categorías</option></select>
+    <select id="fSort">
+      <option value="start">Orden: fecha inicio</option><option value="name">Orden: nombre</option><option value="code">Orden: código</option><option value="dur">Orden: duración</option>
+    </select>
+    <div class="seg" id="segView"><span class="pill"></span>
+      <button data-v="grid" class="on">Tarjetas</button><button data-v="table">Tabla</button><button data-v="timeline">Cronograma</button>
+    </div>
+    <button class="btn" id="csv" title="Descargar CSV">CSV ↓</button>
+    <span class="count" id="count"></span>
+  </section>
+
+  <main id="view"></main>
+  <footer>Dashboard generado a partir de los datos públicos de ifema.es · Las imágenes se cargan desde ifema.es</footer>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal glass" id="modal"></div></div>
+
+<script>
+const EXTRACTED = "__EXTRACTED__";
+const EVENTS = __DATA__;
+
+const IMG = c => `https://www.ifema.es/img/logo-evento/${c.toLowerCase()}.webp`;
+const IMG_JPG = c => `https://www.ifema.es/img/logo-evento/${c.toLowerCase()}.jpg`;
+const CAR_COLOR = {"Profesional":"var(--c-pro)","Público":"var(--c-pub)","Profesional y Público":"var(--c-mix)"};
+const CAR_HEX = {"Profesional":"#5fb3ff","Público":"#ff7aa8","Profesional y Público":"#b98bff"};
+const PALETTE = ["#ff8a3d","#5fb3ff","#ff7aa8","#b98bff","#3de0c4","#ffd23d","#8affa0"];
+const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DAY = 864e5;
+const today = new Date(); today.setHours(0,0,0,0);
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const fmt = s => pd(s).toLocaleDateString("es-ES",{day:"2-digit",month:"short",year:"numeric"});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+EVENTS.forEach(e => {
+  e._s = pd(e.start); e._e = pd(e.end);
+  e.dur = Math.round((e._e - e._s)/DAY) + 1;
+  e.month = e.start.slice(0,7);
+  e.live = e._s <= today && today <= e._e;
+  e.past = e._e < today;
+  e.days = Math.round((e._s - today)/DAY);
+  e._search = [e.code,e.name,e.leyenda,e.tipo,e.categoria,e.caracter,e.lugar,e.organizador,...e.pabellones].join(" ").toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g,"");
+});
+
+const state = { q:"", car:"", tipo:"", cat:"", month:"", sort:"start", view:"grid", tSort:"start", tAsc:true };
+
+/* ---------- utilidades UI ---------- */
+function statusOf(e){
+  if (e.live) return `<span class="status live">En curso</span>`;
+  if (e.past) return `<span class="status">Finalizado</span>`;
+  if (e.days === 1) return `<span class="status">Mañana</span>`;
+  if (e.days < 60) return `<span class="status">En ${e.days} días</span>`;
+  return `<span class="status">En ${Math.round(e.days/30)} meses</span>`;
+}
+function gradFor(code){
+  let h = 0; for (const ch of code) h = (h*31 + ch.charCodeAt(0)) % 360;
+  return `--c1:hsl(${h} 85% 60%);--c2:hsl(${(h+60)%360} 80% 50%)`;
+}
+function imgTag(e){
+  // webp → jpg → placeholder con el código
+  return `<img loading="lazy" alt="${esc(e.name)}" src="${IMG(e.code)}"
+    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${IMG_JPG(e.code)}'}else{this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${e.code}'}))}">`;
+}
+function movePill(seg){
+  const on = seg.querySelector("button.on"), pill = seg.querySelector(".pill");
+  pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px";
+}
+function animateNum(el, to){
+  const t0 = performance.now(), d = 900;
+  const step = t => { const p = Math.min(1,(t-t0)/d), k = 1-Math.pow(1-p,3); el.textContent = Math.round(to*k); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- filtros ---------- */
+function filtered(){
+  const q = state.q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+  let list = EVENTS.filter(e =>
+    (!q || q.split(/\s+/).every(t => e._search.includes(t))) &&
+    (!state.car || e.caracter === state.car) &&
+    (!state.tipo || e.tipo === state.tipo) &&
+    (!state.cat || e.categoria === state.cat) &&
+    (!state.month || e.month === state.month));
+  const s = state.sort;
+  list.sort((a,b) => s==="name" ? a.name.localeCompare(b.name,"es") : s==="code" ? a.code.localeCompare(b.code) : s==="dur" ? b.dur-a.dur : a._s-b._s || a.name.localeCompare(b.name,"es"));
+  return list;
+}
+
+/* ---------- KPIs ---------- */
+function renderKPIs(){
+  const next = EVENTS.filter(e => !e.past && !e.live).sort((a,b)=>a._s-b._s)[0];
+  const live = EVENTS.filter(e => e.live);
+  const pav = new Set(EVENTS.flatMap(e => e.pabellones)).size;
+  const items = [
+    {l:"Eventos activos", v:EVENTS.length, s:"en el calendario", c:"#ff8a3d"},
+    {l:"Profesionales", v:EVENTS.filter(e=>e.caracter==="Profesional").length, s:"solo profesional", c:"#5fb3ff"},
+    {l:"Público general", v:EVENTS.filter(e=>e.caracter==="Público").length, s:"abiertos al público", c:"#ff7aa8"},
+    {l:"Mixtos", v:EVENTS.filter(e=>e.caracter==="Profesional y Público").length, s:"profesional y público", c:"#b98bff"},
+    {l:"En curso hoy", v:live.length, s: live.map(e=>e.name).join(", ") || "ninguno", c:"#3de0c4"},
+    {l:"Próximo evento", v:next ? next.days : 0, s: next ? `días · ${next.name} (${next.code})` : "—", c:"#ffd23d"},
+    {l:"Espacios usados", v:pav, s:"pabellones / espacios distintos", c:"#8affa0"},
+  ];
+  const box = document.getElementById("kpis");
+  box.innerHTML = items.map(k => `<div class="kpi glass shine"><div class="glow" style="background:${k.c}"></div>
+    <div class="lbl">${k.l}</div><div class="val" data-v="${k.v}">0</div><div class="sub" title="${esc(k.s)}">${esc(k.s)}</div></div>`).join("");
+  box.querySelectorAll(".val").forEach(el => animateNum(el, +el.dataset.v));
+}
+
+/* ---------- gráficos ---------- */
+function renderBars(){
+  const counts = {};
+  EVENTS.forEach(e => counts[e.month] = (counts[e.month]||0)+1);
+  const keys = Object.keys(counts).sort();
+  // rellena meses vacíos entre el primero y el último
+  const all = []; let [y,m] = keys[0].split("-").map(Number); const [ly,lm] = keys.at(-1).split("-").map(Number);
+  while (y<ly || (y===ly && m<=lm)) { all.push(`${y}-${String(m).padStart(2,"0")}`); m++; if (m>12){m=1;y++;} }
+  const max = Math.max(...Object.values(counts));
+  const box = document.getElementById("bars");
+  box.innerHTML = all.map(k => {
+    const n = counts[k]||0, [yy,mm] = k.split("-");
+    return `<div class="bar ${state.month===k?"sel":""}" data-m="${k}" title="${MONTHS[+mm-1]} ${yy}: ${n} eventos">
+      <div class="col" style="height:0%;background:linear-gradient(180deg,${n?"#ffb27a":"rgba(255,255,255,.2)"},${n?"rgba(255,61,127,.55)":"rgba(255,255,255,.05)"})" data-h="${n? Math.max(6,n/max*100):3}">${n?`<span>${n}</span>`:""}</div>
+      <div class="m">${MONTHS[+mm-1]}${mm==="01"?" "+yy.slice(2):""}</div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>box.querySelectorAll(".col").forEach(c => c.style.height = c.dataset.h+"%"));
+  box.querySelectorAll(".bar").forEach(b => b.onclick = () => { state.month = state.month===b.dataset.m ? "" : b.dataset.m; renderBars(); render(); });
+}
+function donut(svgId, legId, field, colorMap, stateKey){
+  const counts = {}; EVENTS.forEach(e => counts[e[field]] = (counts[e[field]]||0)+1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const total = EVENTS.length, r = 15.915; let off = 25;
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>` +
+    entries.map(([k,v],i) => {
+      const pct = v/total*100, col = colorMap?.[k] || PALETTE[i%PALETTE.length];
+      const seg = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${col}" stroke-width="${state[stateKey]===k?7.5:6}" stroke-linecap="butt"
+        stroke-dasharray="${pct-.6} ${100-pct+.6}" stroke-dashoffset="${off}" style="filter:drop-shadow(0 0 2px ${col});cursor:pointer;transition:stroke-width .3s" data-k="${esc(k)}"><title>${esc(k)}: ${v}</title></circle>`;
+      off -= pct; return seg;
+    }).join("") + `<text x="21" y="22.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">${total}</text><text x="21" y="28" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="3">eventos</text>`;
+  document.getElementById(legId).innerHTML = entries.map(([k,v],i) => {
+    const col = colorMap?.[k] || PALETTE[i%PALETTE.length];
+    return `<div data-k="${esc(k)}" style="${state[stateKey]===k?"background:rgba(255,255,255,.14)":""}"><i style="background:${col};color:${col}"></i>${esc(k)}<b>${v}</b></div>`;
+  }).join("");
+  const pick = k => { state[stateKey] = state[stateKey]===k ? "" : k; syncControls(); renderCharts(); render(); };
+  svg.querySelectorAll("circle[data-k]").forEach(c => c.onclick = () => pick(c.dataset.k));
+  document.getElementById(legId).querySelectorAll("div").forEach(d => d.onclick = () => pick(d.dataset.k));
+}
+function renderCharts(){
+  renderBars();
+  donut("donutCar","legCar","caracter",CAR_HEX,"car");
+  donut("donutTipo","legTipo","tipo",null,"tipo");
+}
+
+/* ---------- vistas ---------- */
+function cardHTML(e,i){
+  return `<article class="card glass shine" data-code="${e.code}" style="animation-delay:${Math.min(i,20)*35}ms">
+    <div class="media" style="${gradFor(e.code)}">${imgTag(e)}<span class="code">${e.code}</span>${statusOf(e)}</div>
+    <div class="body">
+      <h4>${esc(e.name)}</h4>
+      <div class="ley">${esc(e.leyenda) || esc(e.categoria)}</div>
+      <div class="date">📅 ${fmt(e.start)}${e.start!==e.end?` → ${fmt(e.end)}`:""} <span style="color:var(--muted)">· ${e.dur} d</span></div>
+      <div class="tags">
+        <span class="tag car" style="color:${CAR_COLOR[e.caracter]||"#fff"}">${esc(e.caracter)}</span>
+        <span class="tag">${esc(e.tipo)}</span>
+        ${e.categoria!=="Sin categoría"?`<span class="tag">${esc(e.categoria)}</span>`:""}
+      </div>
+    </div></article>`;
+}
+function renderGrid(list){ return `<div class="grid">${list.map(cardHTML).join("")}</div>`; }
+function renderTable(list){
+  const cols = [["code","Código"],["name","Evento"],["start","Inicio"],["end","Fin"],["dur","Días"],["caracter","Carácter"],["tipo","Tipo"],["categoria","Categoría"],["pabellones","Pabellones"],["organizador","Organizador"]];
+  const k = state.tSort, dir = state.tAsc?1:-1;
+  const rows = [...list].sort((a,b) => {
+    const va = Array.isArray(a[k])?a[k].join(", "):a[k], vb = Array.isArray(b[k])?b[k].join(", "):b[k];
+    return (typeof va==="number" ? va-vb : String(va).localeCompare(String(vb),"es",{numeric:true}))*dir;
+  });
+  return `<div class="glass table-wrap"><table><thead><tr>${cols.map(([c,l])=>`<th data-c="${c}" class="${k===c?"sorted"+(state.tAsc?" asc":""):""}">${l}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(e=>`<tr data-code="${e.code}">
+      <td><span class="mono">${e.code}</span></td><td><b>${esc(e.name)}</b>${e.live?' <span style="color:#3de0c4">● en curso</span>':""}</td>
+      <td>${fmt(e.start)}</td><td>${fmt(e.end)}</td><td>${e.dur}</td>
+      <td style="color:${CAR_COLOR[e.caracter]}">${esc(e.caracter)}</td><td>${esc(e.tipo)}</td><td>${esc(e.categoria)}</td>
+      <td>${esc(e.pabellones.join(", ")||"—")}</td><td>${esc(e.organizador)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderTimeline(list){
+  const sorted = [...list].sort((a,b)=>a._s-b._s);
+  const min = new Date(Math.min(today, ...sorted.map(e=>e._s))); min.setDate(1);
+  const maxE = new Date(Math.max(...sorted.map(e=>e._e))); const max = new Date(maxE.getFullYear(), maxE.getMonth()+1, 1);
+  const span = max - min, months = [];
+  for (let d = new Date(min); d < max; d.setMonth(d.getMonth()+1)) months.push(new Date(d));
+  const pos = d => ((d-min)/span*100);
+  return `<div class="glass timeline"><div class="tl-inner">
+    <div class="tl-axis">${months.map(d=>`<div>${MONTHS[d.getMonth()]}${d.getMonth()===0||d===months[0]?" "+String(d.getFullYear()).slice(2):""}</div>`).join("")}</div>
+    <div style="position:relative">
+      <div class="tl-today" style="left:calc(220px + (100% - 220px) * ${pos(today)/100})" title="Hoy"></div>
+      ${sorted.map(e=>`<div class="tl-row" data-code="${e.code}" title="${esc(e.name)} · ${fmt(e.start)} → ${fmt(e.end)}">
+        <div class="tl-name"><b>${e.code}</b>${esc(e.name)}</div>
+        <div class="tl-track"><div class="tl-bar" style="left:${pos(e._s)}%;width:${Math.max(.4,(e._e-e._s+DAY)/span*100)}%;background:linear-gradient(90deg,${CAR_HEX[e.caracter]},${CAR_HEX[e.caracter]}aa)"></div></div>
+      </div>`).join("")}
+    </div></div></div>`;
+}
+function render(){
+  const list = filtered();
+  document.getElementById("count").innerHTML = `<b>${list.length}</b> de ${EVENTS.length}${state.month?` · ${MONTHS[+state.month.slice(5)-1]} ${state.month.slice(0,4)} <a href="#" id="clrM" style="color:#ffb27a">✕</a>`:""}`;
+  const v = document.getElementById("view");
+  v.innerHTML = !list.length ? `<div class="glass empty">No hay eventos que coincidan con los filtros.</div>`
+    : state.view==="table" ? renderTable(list) : state.view==="timeline" ? renderTimeline(list) : renderGrid(list);
+  v.querySelectorAll("[data-code]").forEach(el => el.onclick = () => openModal(el.dataset.code));
+  v.querySelectorAll("th[data-c]").forEach(th => th.onclick = () => { if (state.tSort===th.dataset.c) state.tAsc=!state.tAsc; else {state.tSort=th.dataset.c; state.tAsc=true;} render(); });
+  const c = document.getElementById("clrM"); if (c) c.onclick = ev => { ev.preventDefault(); state.month=""; renderBars(); render(); };
+  bindShine(v);
+}
+
+/* ---------- modal ---------- */
+function openModal(code){
+  const e = EVENTS.find(x=>x.code===code); if (!e) return;
+  const ffUrl = `https://www.ifema.es/detalleEventoFF.json?idioma=es&codFeria=${e.code}`;
+  const raw = Object.fromEntries(Object.entries(e).filter(([k])=>!k.startsWith("_")));
+  document.getElementById("modal").innerHTML = `
+    <button class="close" aria-label="Cerrar">✕</button>
+    <div class="hero card" style="${gradFor(e.code)};cursor:default;animation:none"><div class="media" style="height:100%;margin:0;border-radius:0">${imgTag(e)}<span class="code" style="font-size:16px">${e.code}</span>${statusOf(e)}</div></div>
+    <div class="content">
+      <h2>${esc(e.name)}</h2>
+      <div class="ley">${esc(e.leyenda)||"&nbsp;"}</div>
+      <div class="facts">
+        <div class="fact"><div class="k">Código certamen · edición</div><div class="v"><b>${e.code.slice(0,2)}</b> · ${e.code.slice(2)}</div></div>
+        <div class="fact"><div class="k">Fechas</div><div class="v">${fmt(e.start)} → ${fmt(e.end)} (${e.dur} días)</div></div>
+        <div class="fact"><div class="k">Carácter</div><div class="v" style="color:${CAR_COLOR[e.caracter]}">${esc(e.caracter)}</div></div>
+        <div class="fact"><div class="k">Tipo / Categoría</div><div class="v">${esc(e.tipo)} · ${esc(e.categoria)}</div></div>
+        <div class="fact"><div class="k">Organizador</div><div class="v">${esc(e.organizador)}</div></div>
+        <div class="fact"><div class="k">Lugar</div><div class="v">${esc(e.lugar)}</div></div>
+      </div>
+      <h5>Pabellones / espacios</h5>
+      <div class="tags">${e.pabellones.length? e.pabellones.map(p=>`<span class="tag">${esc(p)}</span>`).join("") : `<span class="tag">Sin asignar</span>`}</div>
+      <h5>Horario</h5>
+      <div class="hor">${e.horario.length? e.horario.map(h=>`<div><span>${esc(h.f)} · <span style="color:var(--muted)">${esc(h.c)}</span></span><b>${esc(h.h)}</b></div>`).join("") : `<div><span style="color:var(--muted)">Horario no publicado en la ficha</span></div>`}</div>
+      <a class="cta" href="${esc(e.url)}" target="_blank" rel="noopener">Web del evento ↗</a>
+      <a class="btn json-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${ffUrl}" target="_blank" rel="noopener">Ficha feria JSON ↗</a>
+      <button class="btn json-btn" id="rawBtn">Ver datos</button>
+      <pre class="raw" id="raw">${esc(JSON.stringify(raw,null,2))}</pre>
+    </div>`;
+  const ov = document.getElementById("overlay"); ov.classList.add("open");
+  ov.querySelector(".close").onclick = closeModal;
+  document.getElementById("rawBtn").onclick = () => document.getElementById("raw").classList.toggle("show");
+}
+function closeModal(){ document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("overlay").onclick = e => { if (e.target.id==="overlay") closeModal(); };
+addEventListener("keydown", e => { if (e.key==="Escape") closeModal(); });
+
+/* ---------- brillo que sigue al cursor ---------- */
+function bindShine(root=document){
+  root.querySelectorAll(".shine").forEach(el => {
+    if (el._shine) return; el._shine = 1;
+    el.addEventListener("pointermove", ev => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx",(ev.clientX-r.left)+"px"); el.style.setProperty("--my",(ev.clientY-r.top)+"px"); });
+  });
+}
+
+/* ---------- CSV ---------- */
+document.getElementById("csv").onclick = () => {
+  const cols = ["code","name","start","end","dur","caracter","tipo","categoria","organizador","lugar","pabellones","url"];
+  const q = v => `"${String(Array.isArray(v)?v.join(" | "):v).replace(/"/g,'""')}"`;
+  const csv = "﻿" + cols.join(";") + "\n" + filtered().map(e => cols.map(c=>q(e[c])).join(";")).join("\n");
+  const a = Object.assign(document.createElement("a"), {href:URL.createObjectURL(new Blob([csv],{type:"text/csv"})), download:"eventos_ifema.csv"});
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* ---------- controles ---------- */
+function fillSelect(id, field){
+  const sel = document.getElementById(id);
+  [...new Set(EVENTS.map(e=>e[field]))].sort((a,b)=>a.localeCompare(b,"es")).forEach(v => sel.add(new Option(v,v)));
+}
+function syncControls(){
+  document.querySelectorAll("#segCar button").forEach(b => b.classList.toggle("on", b.dataset.v===state.car));
+  document.getElementById("fTipo").value = state.tipo;
+  document.getElementById("fCat").value = state.cat;
+  movePill(document.getElementById("segCar"));
+}
+function bindSeg(id, key, after){
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    seg.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); movePill(seg);
+    state[key] = b.dataset.v; after && after(); render();
+  });
+}
+fillSelect("fTipo","tipo"); fillSelect("fCat","categoria");
+bindSeg("segCar","car",renderCharts); bindSeg("segView","view");
+document.getElementById("fTipo").onchange = e => { state.tipo = e.target.value; renderCharts(); render(); };
+document.getElementById("fCat").onchange = e => { state.cat = e.target.value; render(); };
+document.getElementById("fSort").onchange = e => { state.sort = e.target.value; render(); };
+let t; document.getElementById("q").oninput = e => { clearTimeout(t); t = setTimeout(()=>{ state.q = e.target.value; render(); }, 120); };
+addEventListener("resize", () => document.querySelectorAll(".seg").forEach(movePill));
+
+(() => {
+  const d = new Date(EXTRACTED);
+  document.getElementById("extracted").textContent = d.toLocaleString("es-ES",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const h = (Date.now() - d) / 36e5;
+  document.getElementById("stale").innerHTML = h > 26
+    ? `<span style="color:#ffb27a" title="La actualización diaria de las 8:00 no se ha ejecutado">· ⚠ datos de hace ${Math.floor(h/24)} días</span>`
+    : `<span style="color:#3de0c4">· ● al día</span>`;
+})();
+// Si se sirve desde un servidor, recarga la página cada hora para coger la versión de las 8:00
+if (location.protocol.startsWith("http")) setTimeout(() => location.reload(), 36e5);
+renderKPIs(); renderCharts(); render(); bindShine();
+requestAnimationFrame(()=>document.querySelectorAll(".seg").forEach(movePill));
+</script>
+</body>
+</html>
