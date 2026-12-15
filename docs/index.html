@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <title>IFEMA MADRID · Dashboard de eventos</title>
 <style>
 :root{
-  --bg:#070a18;
+  --bg:#0f0f26;
+  --if-red:#e32424;--if-red2:#eb4f2a;--if-navy:#171736;--if-purple:#292152;--if-blue:#2931b3;--if-gold:#f0cf61;
   --glass:rgba(255,255,255,.08);
   --glass-strong:rgba(255,255,255,.14);
   --stroke:rgba(255,255,255,.18);
   --stroke-hi:rgba(255,255,255,.45);
   --text:#f3f5ff;
   --muted:rgba(232,236,255,.68);
-  --c-pro:#5fb3ff;
-  --c-pub:#ff7aa8;
-  --c-mix:#b98bff;
-  --accent:#ff8a3d;
+  --c-pro:#7b83ff;
+  --c-pub:#ff5a4f;
+  --c-mix:#f0cf61;
+  --accent:#e32424;
   --radius:24px;
   --blur:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
-  font-family:"SF Pro Display",-apple-system,"Segoe UI",Inter,Roboto,system-ui,sans-serif;
+  font-family:"Work Sans",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
   background:var(--bg);color:var(--text);overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
 /* ---------- fondo líquido ---------- */
 .liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;filter:url(#goo) saturate(1.2)}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;mix-blend-mode:screen;will-change:transform}
-.b1{width:46vw;height:46vw;left:-8vw;top:-10vw;background:radial-gradient(circle at 30% 30%,#ff8a3d,#ff3d7f 60%,transparent 70%);animation:float1 22s ease-in-out infinite}
-.b2{width:52vw;height:52vw;right:-14vw;top:8vh;background:radial-gradient(circle at 60% 40%,#3d7bff,#7a3dff 60%,transparent 70%);animation:float2 26s ease-in-out infinite}
-.b3{width:40vw;height:40vw;left:22vw;bottom:-18vw;background:radial-gradient(circle,#00d4c8,#1a6bff 60%,transparent 70%);animation:float3 30s ease-in-out infinite}
-.b4{width:28vw;height:28vw;right:18vw;bottom:4vh;background:radial-gradient(circle,#ffd23d,#ff7a3d 60%,transparent 70%);animation:float1 34s ease-in-out infinite reverse;opacity:.45}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.b1{width:40vw;height:40vw;right:-6vw;top:-12vw;background:radial-gradient(circle at 30% 30%,#eb4f2a,#e32424 55%,transparent 70%);animation:float1 22s ease-in-out infinite}
+.b2{width:52vw;height:52vw;left:-14vw;top:-6vh;background:radial-gradient(circle at 60% 40%,#2931b3,#292152 60%,transparent 70%);animation:float2 26s ease-in-out infinite}
+.b3{width:36vw;height:36vw;left:30vw;bottom:-18vw;opacity:.4;background:radial-gradient(circle,#a1151b,#e32424 50%,transparent 70%);animation:float3 30s ease-in-out infinite}
+.b4{width:28vw;height:28vw;right:18vw;bottom:4vh;background:radial-gradient(circle,#2931b3,#171736 60%,transparent 70%);animation:float1 34s ease-in-out infinite reverse;opacity:.45}
 @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(12vw,8vh) scale(1.15)}66%{transform:translate(-4vw,16vh) scale(.9)}}
 @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16vw,14vh) scale(1.2)}}
 @keyframes float3{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(14vw,-12vh) scale(1.1)}80%{transform:translate(-10vw,-4vh) scale(.95)}}
@@ -65,10 +68,11 @@ body{
 
 /* ---------- layout ---------- */
 .wrap{max-width:1440px;margin:0 auto;padding:28px clamp(14px,3vw,40px) 60px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 26px;margin-bottom:22px;flex-wrap:wrap}
+header.top{background:linear-gradient(135deg,rgba(23,23,54,.72),rgba(41,33,82,.45))!important;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 26px;margin-bottom:22px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:16px}
-.logo-dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;
-  background:linear-gradient(135deg,#ff8a3d,#ff3d7f);box-shadow:0 6px 20px rgba(255,90,80,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.ifema-logo{height:64px;width:auto;flex:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.brand .sep{width:1px;align-self:stretch;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent)}
+.brand h1{font-family:Barlow,sans-serif}
 .brand h1{font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:-.02em}
 .brand p{font-size:13px;color:var(--muted)}
 .meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
@@ -77,7 +81,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:20p
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:22px}
 .kpi{padding:20px 22px;overflow:hidden}
 .kpi .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.kpi .val{font-size:clamp(28px,3vw,40px);font-weight:750;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .val{font-family:Barlow,sans-serif;font-size:clamp(28px,3vw,40px);font-weight:750;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
 .kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .glow{position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;top:-40px;filter:blur(30px);opacity:.55;z-index:-1}
 
@@ -85,7 +89,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:20p
 @media (max-width:1100px){.charts{grid-template-columns:1fr 1fr}.charts .chart-month{grid-column:1/-1}}
 @media (max-width:680px){.charts{grid-template-columns:1fr}}
 .chart{padding:20px 22px}
-.chart h3{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.chart h3{font-family:Barlow,sans-serif;font-size:15px!important;font-size:14px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
 .chart h3 small{font-weight:400;color:var(--muted);font-size:12px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer;min-width:0}
@@ -114,12 +118,12 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:20p
 .seg button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:color .25s;white-space:nowrap}
 .seg button.on{color:#fff}
 .seg .pill{position:absolute;top:4px;bottom:4px;border-radius:10px;z-index:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.12));
+  background:linear-gradient(135deg,rgba(227,36,36,.85),rgba(235,79,42,.55));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.25);
   transition:left .45s cubic-bezier(.3,1.4,.4,1),width .45s cubic-bezier(.3,1.4,.4,1)}
 select{appearance:none;height:44px;padding:0 36px 0 14px;border-radius:14px;border:1px solid var(--stroke);color:var(--text);font:inherit;font-size:13px;cursor:pointer;
   background:rgba(0,0,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
-select option{background:#1a1d33}
+select option{background:#171736}
 .count{font-size:13px;color:var(--muted);padding:0 6px;white-space:nowrap}
 .count b{color:var(--text)}
 .btn{height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.08);color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,transform .2s}
@@ -141,11 +145,11 @@ select option{background:#1a1d33}
   padding:6px 10px;border-radius:10px;color:#fff;background:rgba(10,12,30,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
 .status{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;color:#fff;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);background:rgba(10,12,30,.45)}
-.status.live{background:rgba(30,200,120,.75);box-shadow:0 0 16px rgba(30,220,130,.7)}
+.status.live{background:rgba(227,36,36,.85);box-shadow:0 0 16px rgba(227,36,36,.8)}
 .status.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.2}}
 .card .body{padding:14px 18px 18px}
-.card h4{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin-bottom:4px}
+.card h4{font-family:Barlow,sans-serif;font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin-bottom:4px}
 .card .ley{font-size:12.5px;color:var(--muted);line-height:1.4;min-height:35px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .date{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0 10px;font-variant-numeric:tabular-nums}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -162,7 +166,7 @@ td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);vertical-align:m
 tbody tr{cursor:pointer;transition:background .2s}
 tbody tr:hover{background:rgba(255,255,255,.08)}
 td .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;letter-spacing:.05em;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.12)}
-td a{color:#9fd0ff;text-decoration:none}
+td a{color:#ff8a80;text-decoration:none}
 
 /* ---------- timeline ---------- */
 .timeline{padding:22px;overflow-x:auto}
@@ -190,7 +194,7 @@ td a{color:#9fd0ff;text-decoration:none}
 .modal .hero img{width:100%;height:100%;object-fit:cover}
 .modal .hero .status{right:auto;left:90px}
 .modal .content{padding:22px 26px 26px}
-.modal h2{font-size:26px;letter-spacing:-.02em}
+.modal h2{font-family:Barlow,sans-serif;font-size:26px;letter-spacing:-.02em}
 .modal .ley{color:var(--muted);margin:6px 0 18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
 .fact{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
@@ -202,7 +206,7 @@ td a{color:#9fd0ff;text-decoration:none}
 .close{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,12,30,.5);
   color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);z-index:3}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;
-  background:linear-gradient(135deg,#ff8a3d,#ff3d7f);box-shadow:0 8px 24px rgba(255,80,90,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+  background:linear-gradient(135deg,#e32424,#eb4f2a);box-shadow:0 8px 24px rgba(227,36,36,.5),inset 0 1px 0 rgba(255,255,255,.5)}
 .json-btn{margin-left:10px}
 pre.raw{margin-top:14px;padding:14px;border-radius:12px;background:rgba(0,0,0,.35);font-size:11.5px;overflow:auto;max-height:240px;display:none;white-space:pre-wrap}
 pre.raw.show{display:block}
@@ -219,8 +223,8 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}
 <div class="wrap">
   <header class="top glass shine">
     <div class="brand">
-      <div class="logo-dot">IF</div>
-      <div><h1>IFEMA MADRID · Eventos activos</h1><p>Códigos de certamen y edición con su ficha feria</p></div>
+      <a href="https://www.ifema.es/" target="_blank" rel="noopener" style="display:flex"><svg class="ifema-logo" role="img" aria-label="IFEMA MADRID" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 818.01 559.6"><defs><style>.ifl-1{fill:url(#ifl-grad);}.ifl-2{fill:#eb4f2a;}.ifl-3{fill:#fff;}</style><linearGradient id="ifl-grad" x1="10702.69" y1="2711.1" x2="10439.6" y2="2669.9" gradientTransform="translate(10723.84 2836.56) rotate(180)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#171736"/><stop offset="0.25" stop-color="#171736"/><stop offset="0.27" stop-color="#2d1834"/><stop offset="0.32" stop-color="#571b30"/><stop offset="0.37" stop-color="#7d1d2d"/><stop offset="0.43" stop-color="#9d202a"/><stop offset="0.49" stop-color="#b62128"/><stop offset="0.56" stop-color="#ca2226"/><stop offset="0.63" stop-color="#d82325"/><stop offset="0.73" stop-color="#e12424"/><stop offset="0.89" stop-color="#e32424"/><stop offset="1" stop-color="#e32424"/></linearGradient></defs><g id="Capa_2" data-name="Capa 2"><g id="Capa_1-2" data-name="Capa 1"><path class="ifl-1" d="M127.46,289.2v.2L276.86,82.9,160.46,0s-10.9,26.8-24.4,131.2C130.86,169.5,127.76,223,127.46,289.2Z"/><path class="ifl-2" d="M127.46,289.2c.3-66.3,3.4-119.7,8.6-158C149.56,26.8,160.46,0,160.46,0S26.26,212.4,18.26,227c-6.5,11.9-19.2,35.5-18.2,56.6.5,10.4,4,27,10.6,47.8,7.2,22.5,87.9,228.2,87.9,228.2h28.9s-.7-145.9-.1-270.2C127.46,289.4,127.46,289.3,127.46,289.2Z"/><rect class="ifl-3" x="183.46" y="302.3" width="24.9" height="114"/><polygon class="ifl-3" points="232.3 416.5 257.1 416.5 257.1 370.3 312.6 370.3 312.6 347.2 257.1 347.2 257.1 326.5 320.1 326.5 320.1 302.3 232.3 302.3 232.3 416.5"/><polygon class="ifl-3" points="430.96 392.2 367.26 392.2 367.26 370.3 423.56 370.3 423.56 347.2 367.26 347.2 367.26 326.5 430.96 326.5 430.96 302.3 342.26 302.3 342.26 416.3 430.96 416.3 430.96 392.2"/><polygon class="ifl-3" points="246.36 525.6 216.36 445.5 183.46 445.5 183.46 559.6 206.66 559.6 206.66 486.2 234.16 559.6 258.16 559.6 285.86 485.7 285.86 559.4 309.06 559.4 309.06 445.5 276.06 445.5 246.36 525.6"/><path class="ifl-3" d="M392.06,445.6h-22.7l-43.9,114h27.4l6.8-18.9h40.7l6.7,18.9H435l-42.7-113.4ZM368,516.5l12-33.9,11.9,33.9Z"/><polygon class="ifl-3" points="509.61 397.03 468.54 303.23 468.04 302.24 452.44 302.24 452.44 416.38 464.59 416.38 464.59 324.36 504.77 415.49 505.17 416.38 514.05 416.38 554.53 323.57 554.53 416.38 566.78 416.38 566.78 302.24 550.88 302.24 509.61 397.03"/><path class="ifl-3" d="M637.58,303.33l-.4-1.09h-10L583.07,416.38H596.5l11-28.83h49.76l11.06,28.83h13.63ZM611.81,375.7l20.24-54,20.63,54Z"/><path class="ifl-3" d="M487.94,445.49h-35.5v114h35.5c40.63,0,62.13-19.72,62.13-56.9C550.07,465.81,528.08,445.49,487.94,445.49Zm-1.78,102h-20.8V457.53h20.8c33.63,0,50.69,15.08,50.79,44.87C537,531.88,519.4,547.46,486.16,547.46Z"/><path class="ifl-3" d="M655.29,479.32c0-22.29-17.36-33.92-45.26-33.92H570.38v114H583v-46h28.6l29.69,45.36.49.69,15.09-.09-31.66-47.34C644.15,508.21,655.29,497,655.29,479.32ZM608.84,501.8H583.1V457.53h25.74c21.7,0,33.24,6.21,33.24,22C642.08,494.9,630.24,501.8,608.84,501.8Z"/><rect class="ifl-3" x="679.35" y="445.49" width="12.62" height="114"/><path class="ifl-3" d="M803.41,461.57c-10.65-10.65-26.62-16.08-47.43-16.08h-35.5v114H756c21,0,37.08-5.32,47.63-16,9.56-9.57,14.5-23.37,14.4-41C818.11,485.14,813.17,471.33,803.41,461.57ZM754.1,547.46H733.3V457.53h20.8c33.63,0,50.69,15.08,50.79,44.87C804.89,531.88,787.34,547.46,754.1,547.46Z"/></g></g></svg></a><span class="sep"></span>
+      <div><h1>Calendario de eventos</h1><p>Códigos de certamen y edición con su ficha feria</p></div>
     </div>
     <div class="meta">Fuente: <b>ifema.es/calendario/todos</b> + <b>detalleEventoFF.json</b><br>Actualizado: <b id="extracted"></b> <span id="stale"></span></div>
   </header>
@@ -252,20 +256,20 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}
   </section>
 
   <main id="view"></main>
-  <footer>Dashboard generado a partir de los datos públicos de ifema.es · Las imágenes se cargan desde ifema.es</footer>
+  <footer>IFEMA MADRID · Dashboard generado a partir de los datos públicos de ifema.es · Las imágenes se cargan desde ifema.es</footer>
 </div>
 
 <div class="overlay" id="overlay"><div class="modal glass" id="modal"></div></div>
 
 <script>
-const EXTRACTED = "2026-12-15T10:43:57+00:00";
+const EXTRACTED = "2026-12-15T11:10:56+00:00";
 const EVENTS = [{"code":"MH26","name":"WAH","url":"https://www.ifema.es/wah","leyenda":"Nuevo show, nuevo espacio, nuevas sorpresas...","start":"2026-09-17","end":"2027-03-27","caracter":"Público","tipo":"Eventos Destacados","categoria":"Espectáculos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Espacio 5.1"],"horario":[],"ficha_ok":true},{"code":"XCM6","name":"Circlassica","url":"https://www.ifema.es/circlassica-extraordinarios","leyenda":"Circlassica, Extraordinarios","start":"2026-10-30","end":"2027-01-17","caracter":"Público","tipo":"Eventos Destacados","categoria":"Espectaculos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Aparcamiento Amarillo"],"horario":[],"ficha_ok":true},{"code":"XST6","name":"Starlite","url":"https://www.ifema.es/starlite-madrid","leyenda":"15 años siendo irrepetibles","start":"2026-12-11","end":"2026-12-21","caracter":"Público","tipo":"Eventos Destacados","categoria":"Conciertos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Núcleo de conexión 12-14","Pabellón 12"],"horario":[],"ficha_ok":true},{"code":"GA26","name":"Gamergy","url":"https://www.ifema.es/gamergy ","leyenda":"E-sports & Gaming Festival","start":"2026-12-18","end":"2026-12-20","caracter":"Profesional y Público","tipo":"Ferias IFEMA","categoria":"Espectáculos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 6"],"horario":[{"c":"Profesional y Público","f":"Del 18/12/26 al 19/12/26","h":"11:00 - 20:00"},{"c":"Profesional y Público","f":"20/12/26","h":"11:00 - 17:00"}],"ficha_ok":true},{"code":"01XV","name":"Nostalgia Milenial Fest 'X-mas Edition'","url":"https://www.ifema.es/nostalgia-milenial-fest-xmas-edition","leyenda":"","start":"2026-12-19","end":"2026-12-19","caracter":"Público","tipo":"Eventos Destacados","categoria":"Conciertos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 3"],"horario":[],"ficha_ok":true},{"code":"GP27","name":"PMG Promogift","url":"https://www.ifema.es/promogift","leyenda":"Salón Internacional del Regalo Promocional y Maquinaria para Personalización","start":"2027-01-12","end":"2027-01-14","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 14.0"],"horario":[{"c":"Profesional","f":"Del 12/01/27 al 13/01/27","h":"09:30 - 18:00"},{"c":"Profesional","f":"14/01/27","h":"09:30 - 17:00"}],"ficha_ok":true},{"code":"RP27","name":"C!Print Madrid","url":"https://www.ifema.es/salon-cprint","leyenda":"Soluciones para impresión, comunicación visual","start":"2027-01-12","end":"2027-01-14","caracter":"Profesional","tipo":"Ferias Externas","categoria":"Sin categoría","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 12"],"horario":[],"ficha_ok":true},{"code":"FT27","name":"Fitur","url":"https://www.ifema.es/fitur","leyenda":"Feria Internacional de Turismo","start":"2027-01-20","end":"2027-01-24","caracter":"Profesional y Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 1","Pabellón 2","Pabellón 3","Pabellón 4","Pabellón 5","Pabellón 6","Pabellón 7","Pabellón 8","Pabellón 9","Pabellón 10","Pabellón 12"],"horario":[{"c":"Profesional","f":"Del 20/01/27 al 22/01/27","h":"10:00 - 19:00"},{"c":"Profesional y Público","f":"23/01/27","h":"10:00 - 20:00"},{"c":"Profesional y Público","f":"24/01/27","h":"10:00 - 18:00"}],"ficha_ok":true},{"code":"RE27","name":"Intergift","url":"https://www.ifema.es/intergift","leyenda":"Salón Internacional del Regalo y Decoración","start":"2027-02-03","end":"2027-02-06","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 1-3","Núcleo de conexión 3-5","Núcleo de conexión 5-7","Pabellón 1","Pabellón 3","Pabellón 5","Pabellón 7"],"horario":[{"c":"Profesional","f":"Del 03/02/27 al 06/02/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"BE27","name":"Bisutex","url":"https://www.ifema.es/bisutex","leyenda":"Salón Internacional de la Bisutería y Complementos","start":"2027-02-04","end":"2027-02-06","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 6-8","Pabellón 6","Pabellón 8"],"horario":[{"c":"Profesional","f":"Del 04/02/27 al 06/02/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"MF27","name":"MOMAD","url":"https://www.ifema.es/momad","leyenda":"Salón Internacional de Moda, Calzado y Accesorios","start":"2027-02-04","end":"2027-02-06","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 4"],"horario":[{"c":"Profesional","f":"Del 04/02/27 al 06/02/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"UG27","name":"Anuga Select Ibérica","url":"https://www.ifema.es/anuga-select-iberica","leyenda":"Feria Internaciónal de la Industria de la Alimentación y Bebidas en la Península Ibérica","start":"2027-02-16","end":"2027-02-18","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 3-5","Núcleo de conexión 4-6","Pabellón 3","Pabellón 4","Pabellón 5","Pabellón 6"],"horario":[{"c":"Profesional","f":"Del 16/02/27 al 17/02/27","h":"09:30 - 18:30"},{"c":"Profesional","f":"18/02/27","h":"09:30 - 16:00"}],"ficha_ok":true},{"code":"AU27","name":"AULA","url":"https://www.ifema.es/aula","leyenda":"Salón Internacional del Estudiante y la Oferta Educativa","start":"2027-02-17","end":"2027-02-21","caracter":"Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 8","Pabellón 10"],"horario":[{"c":"Público","f":"Del 17/02/27 al 18/02/27","h":"10:00 - 19:00"},{"c":"Público","f":"Del 19/02/27 al 20/02/27","h":"10:00 - 20:00"},{"c":"Público","f":"21/02/27","h":"10:00 - 15:00"}],"ficha_ok":true},{"code":"FB27","name":"MI Bebé y Yo","url":"https://www.ifema.es/mi-bebe-y-yo-feria","leyenda":"La feria del embarazo, bebé y nuevas familias","start":"2027-02-20","end":"2027-02-21","caracter":"Público","tipo":"Ferias Externas","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 2"],"horario":[],"ficha_ok":true},{"code":"QH27","name":"HIP - Horeca Profesional Expo","url":"https://www.ifema.es/hip","leyenda":"La gran cita de innovación Horeca","start":"2027-03-01","end":"2027-03-03","caracter":"Profesional","tipo":"Ferias Externas","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 1","Pabellón 2","Pabellón 3","Pabellón 4","Pabellón 5","Pabellón 6"],"horario":[],"ficha_ok":true},{"code":"AR27","name":"ARCOmadrid","url":"https://www.ifema.es/arco/madrid","leyenda":"Feria Internacional de Arte Contemporáneo","start":"2027-03-03","end":"2027-03-07","caracter":"Profesional y Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 7","Pabellón 9"],"horario":[{"c":"Profesional","f":"03/03/27","h":"10:00 - 20:00"},{"c":"Profesional","f":"04/03/27","h":"12:00 - 20:00"},{"c":"Profesional","f":"05/03/27","h":"12:00 - 15:00"},{"c":"Profesional y Público","f":"05/03/27","h":"15:00 - 20:00"},{"c":"Profesional y Público","f":"06/03/27","h":"12:00 - 20:00"},{"c":"Profesional y Público","f":"07/03/27","h":"12:00 - 18:00"}],"ficha_ok":true},{"code":"CN27","name":"Coffee Fest","url":"https://coffee-fest.com/","leyenda":"El mayor evento para amantes del café de Europa","start":"2027-03-06","end":"2027-03-08","caracter":"Profesional","tipo":"Ferias Externas","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 12"],"horario":[],"ficha_ok":true},{"code":"PP27","name":"Iberpet","url":"https://www.ifema.es/iberpet ","leyenda":"Feria Internacional para el Profesional del Animal de Compañía","start":"2027-03-10","end":"2027-03-12","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"Recinto Ferial de IFEMA MADRID, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 8-10","Pabellón 10"],"horario":[{"c":"Profesional","f":"Del 10/03/27 al 11/03/27","h":"10:00 - 19:00"},{"c":"Profesional","f":"12/03/27","h":"10:00 - 18:00"}],"ficha_ok":true},{"code":"MP27","name":"Exposager","url":"https://www.ifema.es/exposager","leyenda":"Salón de la Agricultura y Ganadería","start":"2027-03-11","end":"2027-03-13","caracter":"Profesional y Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 4"],"horario":[{"c":"Profesional y Público","f":"Del 11/03/27 al 13/03/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"WN27","name":"Winemad","url":"https://www.ifema.es/winemad","leyenda":"","start":"2027-03-15","end":"2027-03-17","caracter":"Profesional","tipo":"Ferias Externas","categoria":"Sin categoría","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 3"],"horario":[],"ficha_ok":true},{"code":"PF27","name":"MERCEDES BENZ FASHION WEEK MADRID","url":"https://www.ifema.es/mbfw-madrid","leyenda":"","start":"2027-03-15","end":"2027-03-18","caracter":"Profesional y Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":[],"horario":[],"ficha_ok":true},{"code":"C597","name":"Blackworks Weekend Festival","url":"https://www.ifema.es/blackworks-festival","leyenda":"","start":"2027-04-02","end":"2027-04-03","caracter":"Público","tipo":"Eventos Destacados","categoria":"Conciertos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 12","Pabellón 14.0"],"horario":[],"ficha_ok":true},{"code":"AM27","name":"Antik Almoneda","url":"https://www.ifema.es/almoneda","leyenda":"Feria de Antigüedades, Galerías de Arte y Coleccionismo","start":"2027-04-03","end":"2027-04-11","caracter":"Público","tipo":"Ferias IFEMA","categoria":"Sin categoría","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 4"],"horario":[{"c":"Profesional y Público","f":"Del 03/04/27 al 11/04/27","h":"11:30 - 20:30"}],"ficha_ok":true},{"code":"MT27","name":"Motortec","url":"https://www.ifema.es/motortec","leyenda":"Feria Internacional de la Industria y Postventa de Automoción","start":"2027-04-07","end":"2027-04-10","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 3-5","Núcleo de conexión 5-7","Núcleo de conexión 6-8","Pabellón 3","Pabellón 5","Pabellón 6","Pabellón 7","Pabellón 8","Pabellón 10"],"horario":[{"c":"Profesional","f":"Del 07/04/27 al 09/04/27","h":"10:00 - 19:00"},{"c":"Profesional","f":"10/04/27","h":"10:00 - 14:00"}],"ficha_ok":true},{"code":"B097","name":"Adriatique presents X","url":"https://www.ifema.es/adriatique","leyenda":"","start":"2027-04-17","end":"2027-04-17","caracter":"Público","tipo":"Otros Eventos","categoria":"Conciertos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Pabellón 12"],"horario":[],"ficha_ok":true},{"code":"VI27","name":"Fivitec","url":"https://www.ifema.es/fivitec","leyenda":"Encuentro Profesional del Vehículo Industrial y su Tecnología","start":"2027-05-11","end":"2027-05-12","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 3"],"horario":[{"c":"Profesional","f":"Del 11/05/27 al 12/05/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"ZA27","name":"ARCOlisboa","url":"https://www.ifema.es/arco/lisboa","leyenda":"Feria Internacional de Arte Contemporáneo","start":"2027-05-20","end":"2027-05-23","caracter":"Profesional y Público","tipo":"Feria Internacional","categoria":"Ferias","lugar":"CORDOARIA NACIONAL · Av. da Índia 1300-598, Lisboa, Portugal","organizador":"IFEMA MADRID","pabellones":[],"horario":[],"ficha_ok":true},{"code":"NM27","name":"Expoinmed","url":"https://www.ifema.es/expoinmed","leyenda":"Feria de Innovación Médica y Tecnología Sanitaria / Medical Innovation and Healthcare Technology Fair","start":"2027-06-15","end":"2027-06-17","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 7-9","Pabellón 7"],"horario":[{"c":"Profesional","f":"Del 15/06/27 al 17/06/27","h":"10:00 - 19:00"}],"ficha_ok":true},{"code":"VO27","name":"Salón del Vehículo de Ocasión","url":"https://www.ifema.es/vehiculoocasion","leyenda":"Salón del Vehículo de Ocasión","start":"2027-06-15","end":"2027-06-20","caracter":"Público","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 8-10","Pabellón 8","Pabellón 10"],"horario":[],"ficha_ok":true},{"code":"MR27","name":"FORMULA 1 LENOVO GRAN PREMIO DE ESPAÑA","url":"https://www.madring.com/","leyenda":"","start":"2027-09-10","end":"2027-09-12","caracter":"Público","tipo":"Eventos Destacados","categoria":"Espectáculos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":[],"horario":[],"ficha_ok":true},{"code":"JS27","name":"MADRIDJOYA","url":"https://www.ifema.es/madrid-joya","leyenda":"Salón Internacional de Joyería y Relojería Urbanas y de Tendencia","start":"2027-09-23","end":"2027-09-26","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 3"],"horario":[{"c":"Profesional","f":"Del 23/09/27 al 25/09/27","h":"10:00 - 19:00"},{"c":"Profesional","f":"26/09/27","h":"10:00 - 16:00"}],"ficha_ok":true},{"code":"FA27","name":"Fruit Attraction","url":"https://www.ifema.es/fruit-attraction","leyenda":"Feria Internacional del Sector de Frutas y Hortalizas","start":"2027-10-05","end":"2027-10-07","caracter":"Profesional","tipo":"Eventos Destacados","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 1","Pabellón 2","Pabellón 3","Pabellón 4","Pabellón 5","Pabellón 6","Pabellón 7","Pabellón 8","Pabellón 9","Pabellón 10","Pabellón 12","Pabellón 14.0"],"horario":[],"ficha_ok":true},{"code":"HW27","name":"Madhorror","url":"https://www.ifema.es/madhorror","leyenda":"Festival de Puro Terror en Madrid: Cine, Gaming y Cómic","start":"2027-10-29","end":"2027-11-01","caracter":"Público","tipo":"Ferias IFEMA","categoria":"Espectaculos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 4-6","Núcleo de conexión 6-8","Pabellón 6"],"horario":[],"ficha_ok":true},{"code":"LP27","name":"PRIVEL","url":"https://www.ifema.es/privel","leyenda":"My private label","start":"2027-11-03","end":"2027-11-04","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 12-14","Pabellón 12","Pabellón 14.0"],"horario":[{"c":"Profesional","f":"03/11/27","h":"09:30 - 17:30"},{"c":"Profesional","f":"04/11/27","h":"09:30 - 17:00"}],"ficha_ok":true},{"code":"CL27","name":"C&R - Climatización y Refrigeración","url":"https://www.ifema.es/cr","leyenda":"Salón Internacional de la Climatización y la Refrigeración","start":"2027-11-16","end":"2027-11-19","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 5-7","Núcleo de conexión 7-9","Pabellón 5","Pabellón 7","Pabellón 9"],"horario":[],"ficha_ok":true},{"code":"GE27","name":"Genera","url":"https://www.ifema.es/genera","leyenda":"Semana Internacional de la Electrificación y Descarbonización","start":"2027-11-16","end":"2027-11-18","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 2","Pabellón 8","Pabellón 10"],"horario":[],"ficha_ok":true},{"code":"MA27","name":"Matelec","url":"https://www.ifema.es/matelec","leyenda":"Semana Internacional de la Electrificación y Descarbonización","start":"2027-11-16","end":"2027-11-18","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 2","Pabellón 4","Pabellón 6"],"horario":[],"ficha_ok":true},{"code":"ED28","name":"Expodental","url":"https://www.ifema.es/expodental","leyenda":"Salón internacional de Equipos, Productos y Servicios dentales","start":"2028-03-22","end":"2028-03-24","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"—","pabellones":["Núcleo de conexión 4-6","Núcleo de conexión 6-8","Pabellón 4","Pabellón 6","Pabellón 8"],"horario":[],"ficha_ok":true},{"code":"EO28","name":"Expoóptica+Audio","url":"https://www.ifema.es/expooptica","leyenda":"Salón Internacional de Óptica, Optometría y Audiología","start":"2028-03-23","end":"2028-03-25","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Ferias","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 10"],"horario":[],"ficha_ok":true},{"code":"1S28","name":"Foro de las Ciudades","url":"https://www.ifema.es/foro-ciudades","leyenda":"Espacios Urbanos para el Bienestar y la Sostenibilidad","start":"2028-06-06","end":"2028-06-08","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Congresos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 3-5","Núcleo de conexión 5-7","Pabellón 5","Pabellón 7"],"horario":[{"c":"Profesional","f":"Del 06/06/28 al 07/06/28","h":"10:00 - 19:00"},{"c":"Profesional","f":"08/06/28","h":"10:00 - 15:00"}],"ficha_ok":true},{"code":"CM28","name":"TECMA","url":"https://www.ifema.es/tecma","leyenda":"Feria Internacional de Urbanismo y Medio Ambiente","start":"2028-06-06","end":"2028-06-08","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Exposiciones","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Núcleo de conexión 3-5","Núcleo de conexión 5-7","Pabellón 5","Pabellón 7"],"horario":[{"c":"Profesional","f":"Del 06/06/28 al 07/06/28","h":"10:00 - 19:00"},{"c":"Profesional","f":"08/06/28","h":"10:00 - 15:00"}],"ficha_ok":true},{"code":"RR28","name":"SRR","url":"https://www.ifema.es/srr","leyenda":"Feria Internacional de la Recuperación y el Reciclado","start":"2028-06-06","end":"2028-06-08","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Exposiciones","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 3"],"horario":[{"c":"Profesional","f":"Del 06/06/28 al 07/06/28","h":"10:00 - 19:00"},{"c":"Profesional","f":"08/06/28","h":"10:00 - 15:00"}],"ficha_ok":true},{"code":"MV28","name":"Global Mobility Call","url":"https://www.ifema.es/global-mobility-call","leyenda":"Conectando el ecosistema de movilidad sostenible","start":"2028-06-06","end":"2028-06-08","caracter":"Profesional","tipo":"Eventos Destacados","categoria":"Congresos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Pabellón 4"],"horario":[{"c":"Profesional","f":"Del 06/06/28 al 07/06/28","h":"09:00 - 18:00"},{"c":"Profesional","f":"08/06/28","h":"09:00 - 15:00"}],"ficha_ok":true},{"code":"SB28","name":"Sociocare","url":"https://www.ifema.es/sociocare","leyenda":"Feria de Cuidados y Bienestar Social","start":"2028-06-06","end":"2028-06-08","caracter":"Profesional","tipo":"Ferias IFEMA","categoria":"Congresos","lugar":"IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid","organizador":"IFEMA MADRID","pabellones":["Auditorio Norte, 1ra pl. Convenciones Norte"],"horario":[],"ficha_ok":true}];
 
 const IMG = c => `https://www.ifema.es/img/logo-evento/${c.toLowerCase()}.webp`;
 const IMG_JPG = c => `https://www.ifema.es/img/logo-evento/${c.toLowerCase()}.jpg`;
 const CAR_COLOR = {"Profesional":"var(--c-pro)","Público":"var(--c-pub)","Profesional y Público":"var(--c-mix)"};
-const CAR_HEX = {"Profesional":"#5fb3ff","Público":"#ff7aa8","Profesional y Público":"#b98bff"};
-const PALETTE = ["#ff8a3d","#5fb3ff","#ff7aa8","#b98bff","#3de0c4","#ffd23d","#8affa0"];
+const CAR_HEX = {"Profesional":"#7b83ff","Público":"#ff5a4f","Profesional y Público":"#f0cf61"};
+const PALETTE = ["#e32424","#7b83ff","#f0cf61","#eb4f2a","#b7b9ff","#ff9b8f","#c4c6d0"];
 const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const DAY = 864e5;
 const today = new Date(); today.setHours(0,0,0,0);
@@ -296,7 +300,8 @@ function statusOf(e){
 }
 function gradFor(code){
   let h = 0; for (const ch of code) h = (h*31 + ch.charCodeAt(0)) % 360;
-  return `--c1:hsl(${h} 85% 60%);--c2:hsl(${(h+60)%360} 80% 50%)`;
+  const pairs=[["#e32424","#292152"],["#2931b3","#171736"],["#eb4f2a","#a1151b"],["#292152","#e32424"],["#2931b3","#e32424"]];
+  const [a,b]=pairs[h%pairs.length]; return `--c1:${a};--c2:${b}`;
 }
 function imgTag(e){
   // webp → jpg → placeholder con el código
@@ -333,13 +338,13 @@ function renderKPIs(){
   const live = EVENTS.filter(e => e.live);
   const pav = new Set(EVENTS.flatMap(e => e.pabellones)).size;
   const items = [
-    {l:"Eventos activos", v:EVENTS.length, s:"en el calendario", c:"#ff8a3d"},
-    {l:"Profesionales", v:EVENTS.filter(e=>e.caracter==="Profesional").length, s:"solo profesional", c:"#5fb3ff"},
-    {l:"Público general", v:EVENTS.filter(e=>e.caracter==="Público").length, s:"abiertos al público", c:"#ff7aa8"},
-    {l:"Mixtos", v:EVENTS.filter(e=>e.caracter==="Profesional y Público").length, s:"profesional y público", c:"#b98bff"},
-    {l:"En curso hoy", v:live.length, s: live.map(e=>e.name).join(", ") || "ninguno", c:"#3de0c4"},
-    {l:"Próximo evento", v:next ? next.days : 0, s: next ? `días · ${next.name} (${next.code})` : "—", c:"#ffd23d"},
-    {l:"Espacios usados", v:pav, s:"pabellones / espacios distintos", c:"#8affa0"},
+    {l:"Eventos activos", v:EVENTS.length, s:"en el calendario", c:"#e32424"},
+    {l:"Profesionales", v:EVENTS.filter(e=>e.caracter==="Profesional").length, s:"solo profesional", c:"#2931b3"},
+    {l:"Público general", v:EVENTS.filter(e=>e.caracter==="Público").length, s:"abiertos al público", c:"#eb4f2a"},
+    {l:"Mixtos", v:EVENTS.filter(e=>e.caracter==="Profesional y Público").length, s:"profesional y público", c:"#f0cf61"},
+    {l:"En curso hoy", v:live.length, s: live.map(e=>e.name).join(", ") || "ninguno", c:"#e32424"},
+    {l:"Próximo evento", v:next ? next.days : 0, s: next ? `días · ${next.name} (${next.code})` : "—", c:"#2931b3"},
+    {l:"Espacios usados", v:pav, s:"pabellones / espacios distintos", c:"#a1151b"},
   ];
   const box = document.getElementById("kpis");
   box.innerHTML = items.map(k => `<div class="kpi glass shine"><div class="glow" style="background:${k.c}"></div>
@@ -360,7 +365,7 @@ function renderBars(){
   box.innerHTML = all.map(k => {
     const n = counts[k]||0, [yy,mm] = k.split("-");
     return `<div class="bar ${state.month===k?"sel":""}" data-m="${k}" title="${MONTHS[+mm-1]} ${yy}: ${n} eventos">
-      <div class="col" style="height:0%;background:linear-gradient(180deg,${n?"#ffb27a":"rgba(255,255,255,.2)"},${n?"rgba(255,61,127,.55)":"rgba(255,255,255,.05)"})" data-h="${n? Math.max(6,n/max*100):3}">${n?`<span>${n}</span>`:""}</div>
+      <div class="col" style="height:0%;background:linear-gradient(180deg,${n?"#ff6b5e":"rgba(255,255,255,.2)"},${n?"rgba(227,36,36,.6)":"rgba(255,255,255,.05)"})" data-h="${n? Math.max(6,n/max*100):3}">${n?`<span>${n}</span>`:""}</div>
       <div class="m">${MONTHS[+mm-1]}${mm==="01"?" "+yy.slice(2):""}</div></div>`;
   }).join("");
   requestAnimationFrame(()=>box.querySelectorAll(".col").forEach(c => c.style.height = c.dataset.h+"%"));
@@ -375,7 +380,9 @@ function donut(svgId, legId, field, colorMap, stateKey){
     entries.map(([k,v],i) => {
       const pct = v/total*100, col = colorMap?.[k] || PALETTE[i%PALETTE.length];
       const seg = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${col}" stroke-width="${state[stateKey]===k?7.5:6}" stroke-linecap="butt"
-        stroke-dasharray="${pct-.6} ${100-pct+.6}" stroke-dashoffset="${off}" style="filter:drop-shadow(0 0 2px ${col});cursor:pointer;transition:stroke-width .3s" data-k="${esc(k)}"><title>${esc(k)}: ${v}</title></circle>`;
+        stroke-dasharray="${pct-.6} ${100-pct+.6}" stroke-dashoffset="${off}" style="filter:drop-shadow(0 0 2px ${col});cursor:pointer;transition:stroke-width .3s" data-k="${esc(k)}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>${esc(k)}: ${v}</title></circle>`;
       off -= pct; return seg;
     }).join("") + `<text x="21" y="22.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">${total}</text><text x="21" y="28" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="3">eventos</text>`;
   document.getElementById(legId).innerHTML = entries.map(([k,v],i) => {
@@ -417,7 +424,7 @@ function renderTable(list){
   });
   return `<div class="glass table-wrap"><table><thead><tr>${cols.map(([c,l])=>`<th data-c="${c}" class="${k===c?"sorted"+(state.tAsc?" asc":""):""}">${l}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(e=>`<tr data-code="${e.code}">
-      <td><span class="mono">${e.code}</span></td><td><b>${esc(e.name)}</b>${e.live?' <span style="color:#3de0c4">● en curso</span>':""}</td>
+      <td><span class="mono">${e.code}</span></td><td><b>${esc(e.name)}</b>${e.live?' <span style="color:#ff5a4f">● en curso</span>':""}</td>
       <td>${fmt(e.start)}</td><td>${fmt(e.end)}</td><td>${e.dur}</td>
       <td style="color:${CAR_COLOR[e.caracter]}">${esc(e.caracter)}</td><td>${esc(e.tipo)}</td><td>${esc(e.categoria)}</td>
       <td>${esc(e.pabellones.join(", ")||"—")}</td><td>${esc(e.organizador)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -441,7 +448,7 @@ function renderTimeline(list){
 }
 function render(){
   const list = filtered();
-  document.getElementById("count").innerHTML = `<b>${list.length}</b> de ${EVENTS.length}${state.month?` · ${MONTHS[+state.month.slice(5)-1]} ${state.month.slice(0,4)} <a href="#" id="clrM" style="color:#ffb27a">✕</a>`:""}`;
+  document.getElementById("count").innerHTML = `<b>${list.length}</b> de ${EVENTS.length}${state.month?` · ${MONTHS[+state.month.slice(5)-1]} ${state.month.slice(0,4)} <a href="#" id="clrM" style="color:#ff8a80">✕</a>`:""}`;
   const v = document.getElementById("view");
   v.innerHTML = !list.length ? `<div class="glass empty">No hay eventos que coincidan con los filtros.</div>`
     : state.view==="table" ? renderTable(list) : state.view==="timeline" ? renderTimeline(list) : renderGrid(list);
@@ -535,8 +542,8 @@ addEventListener("resize", () => document.querySelectorAll(".seg").forEach(moveP
   document.getElementById("extracted").textContent = d.toLocaleString("es-ES",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
   const h = (Date.now() - d) / 36e5;
   document.getElementById("stale").innerHTML = h > 26
-    ? `<span style="color:#ffb27a" title="La actualización diaria de las 8:00 no se ha ejecutado">· ⚠ datos de hace ${Math.floor(h/24)} días</span>`
-    : `<span style="color:#3de0c4">· ● al día</span>`;
+    ? `<span style="color:#f0cf61" title="La actualización diaria de las 8:00 no se ha ejecutado">· ⚠ datos de hace ${Math.floor(h/24)} días</span>`
+    : `<span style="color:#9ce29c">· ● al día</span>`;
 })();
 // Si se sirve desde un servidor, recarga la página cada hora para coger la versión de las 8:00
 if (location.protocol.startsWith("http")) setTimeout(() => location.reload(), 36e5);
