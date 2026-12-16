@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:43:57+00:00",
+ "updated": "2026-12-16T16:40:21+00:00",
  "events": [
   {
    "code": "MH26",
@@ -537,6 +537,26 @@
    "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
    "organizador": "IFEMA MADRID",
    "pabellones": [],
+   "horario": [],
+   "ficha_ok": true
+  },
+  {
+   "code": "RD27",
+   "name": "REBUILD",
+   "url": "https://www.ifema.es/rebuild",
+   "leyenda": "IMPULSANDO EL FUTURO DE LA CONSTRUCCIÓN",
+   "start": "2027-03-16",
+   "end": "2027-03-18",
+   "caracter": "Profesional",
+   "tipo": "Ferias Externas",
+   "categoria": "Sin categoría",
+   "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
+   "organizador": "—",
+   "pabellones": [
+    "Núcleo de conexión 7-9",
+    "Pabellón 7",
+    "Pabellón 9"
+   ],
    "horario": [],
    "ficha_ok": true
   },
