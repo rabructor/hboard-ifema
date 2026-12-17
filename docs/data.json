@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:40:21+00:00",
+ "updated": "2026-12-17T12:19:58+00:00",
  "events": [
   {
    "code": "MH26",
@@ -815,6 +815,36 @@
     "Pabellón 14.0"
    ],
    "horario": [],
+   "ficha_ok": true
+  },
+  {
+   "code": "LK27",
+   "name": "Look",
+   "url": "https://www.ifema.es/look",
+   "leyenda": "Feria Internacional de la Belleza Profesional",
+   "start": "2027-10-15",
+   "end": "2027-10-17",
+   "caracter": "Profesional",
+   "tipo": "Ferias IFEMA",
+   "categoria": "Ferias",
+   "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
+   "organizador": "IFEMA MADRID",
+   "pabellones": [
+    "Pabellón 3",
+    "Pabellón 5"
+   ],
+   "horario": [
+    {
+     "c": "Profesional",
+     "f": "Del 15/10/27 al 16/10/27",
+     "h": "10:00 - 20:00"
+    },
+    {
+     "c": "Profesional",
+     "f": "17/10/27",
+     "h": "10:00 - 18:30"
+    }
+   ],
    "ficha_ok": true
   },
   {
