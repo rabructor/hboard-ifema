@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:19:58+00:00",
+ "updated": "2026-12-18T11:57:03+00:00",
  "events": [
   {
    "code": "MH26",
@@ -695,6 +695,24 @@
    "lugar": "CORDOARIA NACIONAL · Av. da Índia 1300-598, Lisboa, Portugal",
    "organizador": "IFEMA MADRID",
    "pabellones": [],
+   "horario": [],
+   "ficha_ok": true
+  },
+  {
+   "code": "B107",
+   "name": "KOBOSIL presents 44",
+   "url": "https://www.ifema.es/kobosil-marca-44",
+   "leyenda": "",
+   "start": "2027-05-29",
+   "end": "2027-05-29",
+   "caracter": "Público",
+   "tipo": "Eventos Destacados",
+   "categoria": "Conciertos",
+   "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
+   "organizador": "—",
+   "pabellones": [
+    "Pabellón 7"
+   ],
    "horario": [],
    "ficha_ok": true
   },
