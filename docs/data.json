@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:36:29+00:00",
+ "updated": "2026-12-21T14:10:46+00:00",
  "events": [
   {
    "code": "MH26",
@@ -54,35 +54,6 @@
     "Pabellón 12"
    ],
    "horario": [],
-   "ficha_ok": true
-  },
-  {
-   "code": "GA26",
-   "name": "Gamergy",
-   "url": "https://www.ifema.es/gamergy ",
-   "leyenda": "E-sports & Gaming Festival",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "caracter": "Profesional y Público",
-   "tipo": "Ferias IFEMA",
-   "categoria": "Espectáculos",
-   "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
-   "organizador": "—",
-   "pabellones": [
-    "Pabellón 6"
-   ],
-   "horario": [
-    {
-     "c": "Profesional y Público",
-     "f": "Del 18/12/26 al 19/12/26",
-     "h": "11:00 - 20:00"
-    },
-    {
-     "c": "Profesional y Público",
-     "f": "20/12/26",
-     "h": "11:00 - 17:00"
-    }
-   ],
    "ficha_ok": true
   },
   {
