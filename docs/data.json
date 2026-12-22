@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:10:46+00:00",
+ "updated": "2026-12-22T13:27:40+00:00",
  "events": [
   {
    "code": "MH26",
@@ -33,25 +33,6 @@
    "organizador": "—",
    "pabellones": [
     "Aparcamiento Amarillo"
-   ],
-   "horario": [],
-   "ficha_ok": true
-  },
-  {
-   "code": "XST6",
-   "name": "Starlite",
-   "url": "https://www.ifema.es/starlite-madrid",
-   "leyenda": "15 años siendo irrepetibles",
-   "start": "2026-12-11",
-   "end": "2026-12-21",
-   "caracter": "Público",
-   "tipo": "Eventos Destacados",
-   "categoria": "Conciertos",
-   "lugar": "IFEMA MADRID – Recinto Ferial, Av. Partenón 5, 28042 Madrid",
-   "organizador": "—",
-   "pabellones": [
-    "Núcleo de conexión 12-14",
-    "Pabellón 12"
    ],
    "horario": [],
    "ficha_ok": true
